@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import AdmZip from 'adm-zip';
 import archiver from 'archiver';
-import glob from 'glob';
+import { globSync } from 'glob';
 import parseGitIgnore from 'parse-gitignore';
 import { ZodError } from 'zod';
 
@@ -207,7 +207,7 @@ const getIgnorePath = (directoryPath: string, ignoreFile: string): string | unde
     ignoreSearchPattern = ignoreSearchPattern.replaceAll('\\', '/');
   }
 
-  const [ignorePath] = glob.sync(ignoreSearchPattern);
+  const [ignorePath] = globSync(ignoreSearchPattern);
   return ignorePath;
 };
 
